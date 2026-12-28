@@ -53,7 +53,7 @@ fs.writeFileSync(
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thomas Olhagaray, sites web pour artisans et commerces</title>
 <meta name="description" content="Jeune développeur à Jouarre. Je crée des sites pour les artisans et les commerces, avec leur métier en 3D. 300 € le site, tout se fait par mail.">
-<meta property="og:title" content="Thomas Olhagaray, sites web pour artisans et commerces"><meta property="og:type" content="website"><meta property="og:image" content="assets/apercus/toiture-valbrune.webp">
+<meta property="og:title" content="Thomas Olhagaray, sites web pour artisans et commerces"><meta property="og:type" content="website"><meta property="og:image" content="https://koack-dev.github.io/portfolio/assets/apercus/toiture-valbrune.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171a'/%3E%3Cpath d='M8 9h16v4h-6v11h-4V13H8z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/portfolio.css"></head><body>
 <nav aria-label="Navigation"><div class="w"><a class="marque" href="#haut">Thomas Olhagaray</a><a href="#sites">Sites</a><a href="#tarif">Tarif</a><a href="#etapes">Étapes</a><a class="c" href="#contact">Contact</a></div></nav>

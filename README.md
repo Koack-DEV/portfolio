@@ -8,7 +8,9 @@ Les entreprises, coordonnées et tarifs des six sites sont **fictifs**. Les imag
 
 ## Voir le portfolio
 
-Ouvrir `index.html` dans un navigateur suffit, sans serveur ni connexion.
+En ligne : <https://koack-dev.github.io/portfolio/>
+
+En local, ouvrir `index.html` dans un navigateur suffit, sans serveur ni connexion.
 
 ## Ce qu'il y a dedans
 
