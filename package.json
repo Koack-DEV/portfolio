@@ -5,17 +5,20 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "images": "node rendus.mjs && node build.mjs && node apercus.mjs"
+    "images": "node rendus.mjs && node build.mjs && node apercus.mjs",
+    "rue": "node build.mjs && node images-rue.mjs"
   },
   "devDependencies": {
     "@fontsource-variable/archivo": "^6.0.1",
-    "@fontsource-variable/bricolage-grotesque": "^6.0.2",
     "@fontsource-variable/fraunces": "^6.0.2",
     "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource-variable/mona-sans": "^6.0.1",
     "@fontsource-variable/outfit": "^6.0.0",
     "@fontsource-variable/playfair-display": "^6.0.1",
     "@fontsource-variable/space-grotesk": "^6.0.1",
     "esbuild": "^0.28.2",
+    "fontkit": "^3.1.1",
+    "n8ao": "2.1.1",
     "puppeteer-core": "^26.3.0",
     "three": "^0.188.0"
   }

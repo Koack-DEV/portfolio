@@ -1,6 +1,7 @@
 import fs from 'fs';
 import es from 'esbuild';
 import X from './elements.js';
+import { ICONE } from './accueil.mjs';
 const esc = (s) =>
   String(s)
     .replace(/&/g, '&amp;')
@@ -185,8 +186,9 @@ export async function page(d) {
   return `<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
 <title>${esc(d.name)}, site concept</title><meta name="description" content="${esc(d.desc)}"><meta name="theme-color" content="${(d.v && d.v.bg) || TH[d.th].bg}">
+<link rel="icon" href="${ICONE}">
 <style>${css(d)}</style></head><body class="b-${d.ly}">
-<p class="fic">Site concept, entreprise fictive. <a href="../../index.html">Retour au portfolio</a></p>
+<p class="fic">Site concept, entreprise fictive. <a href="../../index.html#${d.slug}">Revenir dans la rue</a></p>
 <nav aria-label="Navigation"><div class="wrap"><b>${esc(d.name)}</b>${nav.map((s) => `<a href="#s${d.s.indexOf(s)}">${esc(s.n)}</a>`).join('')}<a class="btn cta" href="#devis">${esc(cta)}</a></div></nav>
 <main><div class="hero ${d.ly}${d.side ? ' ' + d.side : ''}${d.flip ? ' flip' : ''}"><div class="head"><h1>${esc(d.h1)}</h1><div><p>${esc(d.sub)}</p><div class="acts"><a class="btn cta" href="#devis">${esc(cta)}</a><a href="${T(d.tel)}">${d.tel}</a></div></div></div>
 <div class="deck"><div class="stage"><div id="view" role="img" aria-label="${esc(d.view)}"></div><div class="ctl"><label for="rg">${esc(x[0])}<output id="rv" for="rg"></output></label><input type="range" id="rg" min="${x[1]}" max="${x[2]}" step="${x[3]}"></div><button id="back" type="button" hidden>${esc(d.back)}</button></div><div class="panel"><div id="pills"></div><div id="card" hidden></div></div></div></div>
