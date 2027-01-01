@@ -1,79 +1,65 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thomas Olhagaray, sites web pour artisans et commerces</title>
-<meta name="description" content="Développeur à Jouarre, je refais les sites des artisans et des commerces, avec leur métier en 3D. 300 € le site, tout se fait par mail.">
-<meta name="theme-color" content="#3f94e4">
-<meta property="og:title" content="Pignon sur rue, même en ligne. Thomas Olhagaray, sites web"><meta property="og:type" content="website"><meta property="og:url" content="https://koack-dev.github.io/portfolio/"><meta property="og:image" content="https://koack-dev.github.io/portfolio/assets/rue/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Cpath%20d%3D'M16%202%2031%2015v15H1V15z'%20fill%3D'%2317409c'%2F%3E%3Cpath%20d%3D'M16%206.2%2027.6%2016.3v10.3H4.4V16.3z'%20fill%3D'none'%20stroke%3D'%23fff'%20stroke-width%3D'1.6'%2F%3E%3Cpath%20d%3D'M12.5%2026.6V17h7v9.6z'%20fill%3D'%23f2bd1d'%2F%3E%3C%2Fsvg%3E">
-<link rel="stylesheet" href="assets/portfolio.css"></head>
+<meta name="description" content="Développeur à Jouarre, je refais en entier les sites des artisans et des commerces. 300 € le site, tout se règle par mail.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Votre site a pris un coup de vieux ?">
+<meta property="og:description" content="Je le refais en entier, pour 300 €. Thomas Olhagaray, développeur à Jouarre.">
+<meta property="og:image" content="https://koack-dev.github.io/portfolio/assets/partage.jpg">
+<meta property="og:url" content="https://koack-dev.github.io/portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://koack-dev.github.io/portfolio/">
+<link rel="icon" href="assets/icone.png">
+<link rel="stylesheet" href="assets/accueil.css">
+</head>
 <body data-mail="thomas.77.olhagaray@gmail.com">
-<canvas id="monde" aria-hidden="true"></canvas>
-<header><a class="nom" href="#haut" data-vers="intro">Thomas Olhagaray</a><a class="poste" href="#seize" data-vers="seize">M'écrire</a></header>
-<main id="haut">
-<section class="intro" data-k="intro"><div class="ecran">
-<h1>Pignon sur rue, même en ligne.</h1>
-<div class="plaque"><p id="mot">Je suis développeur à Jouarre. Je refais les sites des artisans et des commerces, de A à Z, pour 300 €.</p><div class="boutons"><a class="b" id="suite" href="#toiture-valbrune" data-vers="couvreur">Descendre la rue</a><a class="b clair" href="#tarif" data-vers="thomas">Voir les prix</a></div></div>
+<header><nav aria-label="Navigation"><a class="moi" href="#haut">Thomas Olhagaray</a><a href="#sites">Sites</a><a href="#prix">Prix</a><a class="pilule" href="#contact">M'écrire</a></nav></header>
+<main>
+<section id="haut" class="epingle"><div class="ecran">
+<div class="tete"><h1>Votre site a pris un coup de vieux ?</h1><p class="chapo" id="bonjour">Je le refais en entier, pour 300 €.</p><p class="liens"><a class="pilule" href="#sites">Voir mes sites</a><a class="lien" href="#contact">M'écrire</a></p></div>
+<p class="suiteh" aria-hidden="true">On ferme, et on repart de zéro.</p>
+<div class="suite" data-seq="portable" data-n="48" data-debut="0" data-y="1" data-reponse=".2"><img src="assets/suites/portable/g/00.webp" width="1600" height="1200" alt="Un vieil ordinateur portable beige affiche un site des années 2000, avec un bandeau « Site en construction »" fetchpriority="high"><canvas aria-hidden="true"></canvas></div>
 </div></section>
-<section class="arret" data-k="couvreur" id="toiture-valbrune" style="--f:url(rue/couvreur.webp)"><div class="ecran"><article class="plaque maison">
-<div class="titre"><span class="num" aria-hidden="true">2</span><div><h2>Toiture Valbrune</h2><p>Couvreur</p></div></div>
-<a class="vue entrer" href="concepts/toiture-valbrune/index.html" tabindex="-1" aria-hidden="true"><img src="assets/apercus/toiture-valbrune.webp" width="1440" height="900" alt="" loading="lazy"></a>
-<p class="txt">La mousse s'en va, la tuile revient. Sur le site, le client choisit aussi sa tuile et sa gouttière.</p>
-<label class="jauge"><span>Nettoyer le toit</span><input type="range" min="0" max="100" step="any" value="0" aria-label="Nettoyer le toit"></label>
-<a class="b entrer" href="concepts/toiture-valbrune/index.html" aria-label="Visiter le site de Toiture Valbrune">Visiter le site</a>
-</article></div></section>
-<section class="arret" data-k="serrurier" id="serrurerie-ormelin" style="--f:url(rue/serrurier.webp)"><div class="ecran"><article class="plaque maison">
-<div class="titre"><span class="num" aria-hidden="true">4</span><div><h2>Serrurerie Ormelin</h2><p>Serrurier</p></div></div>
-<a class="vue entrer" href="concepts/serrurerie-ormelin/index.html" tabindex="-1" aria-hidden="true"><img src="assets/apercus/serrurerie-ormelin.webp" width="1440" height="900" alt="" loading="lazy"></a>
-<p class="txt">La clé entre, les goupilles se lèvent, la porte s'ouvre. Le client voit enfin ce qu'il paie.</p>
-<label class="jauge"><span>Tourner la clé</span><input type="range" min="0" max="100" step="any" value="0" aria-label="Tourner la clé"></label>
-<a class="b entrer" href="concepts/serrurerie-ormelin/index.html" aria-label="Visiter le site de Serrurerie Ormelin">Visiter le site</a>
-</article></div></section>
-<section class="arret" data-k="pepiniere" id="pepiniere-solandre" style="--f:url(rue/pepiniere.webp)"><div class="ecran"><article class="plaque maison">
-<div class="titre"><span class="num" aria-hidden="true">6</span><div><h2>Pépinière Solandre</h2><p>Pépiniériste</p></div></div>
-<a class="vue entrer" href="concepts/pepiniere-solandre/index.html" tabindex="-1" aria-hidden="true"><img src="assets/apercus/pepiniere-solandre.webp" width="1440" height="900" alt="" loading="lazy"></a>
-<p class="txt">Les fleurs, les fruits, les feuilles qui tombent, puis la neige : une année entière sous le doigt.</p>
-<label class="jauge"><span>Faire passer l'année</span><input type="range" min="0" max="100" step="any" value="0" aria-label="Faire passer l'année"></label>
-<a class="b entrer" href="concepts/pepiniere-solandre/index.html" aria-label="Visiter le site de Pépinière Solandre">Visiter le site</a>
-</article></div></section>
-<section class="arret" data-k="menuisier" id="atelier-tramelin" style="--f:url(rue/menuisier.webp)"><div class="ecran"><article class="plaque maison">
-<div class="titre"><span class="num" aria-hidden="true">8</span><div><h2>Atelier Tramelin</h2><p>Menuisier</p></div></div>
-<a class="vue entrer" href="concepts/atelier-tramelin/index.html" tabindex="-1" aria-hidden="true"><img src="assets/apercus/atelier-tramelin.webp" width="1440" height="900" alt="" loading="lazy"></a>
-<p class="txt">Tiroirs, placards et portes s'ouvrent pour montrer le travail. Sur le site, on change aussi le bois.</p>
-<label class="jauge"><span>Ouvrir les meubles</span><input type="range" min="0" max="100" step="any" value="0" aria-label="Ouvrir les meubles"></label>
-<a class="b entrer" href="concepts/atelier-tramelin/index.html" aria-label="Visiter le site de Atelier Tramelin">Visiter le site</a>
-</article></div></section>
-<section class="arret" data-k="garage" id="garage-vireval" style="--f:url(rue/garage.webp)"><div class="ecran"><article class="plaque maison">
-<div class="titre"><span class="num" aria-hidden="true">10</span><div><h2>Garage Vireval</h2><p>Garage automobile</p></div></div>
-<a class="vue entrer" href="concepts/garage-vireval/index.html" tabindex="-1" aria-hidden="true"><img src="assets/apercus/garage-vireval.webp" width="1440" height="900" alt="" loading="lazy"></a>
-<p class="txt">La voiture sort de l'atelier et tourne sur son plateau. Sur le site, on change aussi sa couleur.</p>
-<label class="jauge"><span>Sortir la voiture</span><input type="range" min="0" max="100" step="any" value="0" aria-label="Sortir la voiture"></label>
-<a class="b entrer" href="concepts/garage-vireval/index.html" aria-label="Visiter le site de Garage Vireval">Visiter le site</a>
-</article></div></section>
-<section class="arret" data-k="electricien" id="nocterra-elec" style="--f:url(rue/electricien.webp)"><div class="ecran"><article class="plaque maison">
-<div class="titre"><span class="num" aria-hidden="true">12</span><div><h2>Nocterra Élec</h2><p>Électricien</p></div></div>
-<a class="vue entrer" href="concepts/nocterra-elec/index.html" tabindex="-1" aria-hidden="true"><img src="assets/apercus/nocterra-elec.webp" width="1440" height="900" alt="" loading="lazy"></a>
-<p class="txt">La nuit tombe et la maison s'allume. Sur le site, on choisit la couleur des lampes.</p>
-<label class="jauge"><span>Faire tomber la nuit</span><input type="range" min="0" max="100" step="any" value="0" aria-label="Faire tomber la nuit"></label>
-<a class="b entrer" href="concepts/nocterra-elec/index.html" aria-label="Visiter le site de Nocterra Élec">Visiter le site</a>
-</article></div></section>
-<section class="chez" data-k="thomas" id="tarif" style="--f:url(rue/thomas.webp)">
-<div class="ecran"><article class="plaque large"><div class="titre"><span class="num" aria-hidden="true">14</span><div><h2>Chez moi</h2><p>Et ce que ça coûte</p></div></div>
-<dl class="prix"><div><dt>Le site</dt><dd><strong>300 €</strong><span>une seule fois</span></dd><dd class="d">De A à Z, lisible sur téléphone, avec votre métier en 3D et une demande de devis où le client ajoute ses photos.</dd></div>
-<div><dt>L'entretien</dt><dd><strong>30 €</strong><span>par mois, facultatif</span></dd><dd class="d">Les demandes arrivent dans votre boîte mail, chaque client reçoit une réponse automatique, je m'occupe des modifications et du dépannage. Sans engagement.</dd></div></dl></article></div>
-<div class="ecran"><article class="plaque large"><h2>Tout se fait par mail</h2>
-<p class="txt">Vous m'envoyez l'adresse de votre site actuel. Je prépare une démo, vous l'essayez chez vous sans rien payer.</p>
-<p class="txt">Vous me dites ce qu'il faut changer : textes, photos, couleurs. Quand elle vous plaît, je la mets en ligne.</p>
-<p class="txt">Votre nom de domaine reste le vôtre.</p></article></div>
+
+<section class="parole"><p>Je m'appelle Thomas, je suis développeur à Jouarre, en Seine-et-Marne. <span>Je refais les sites des artisans et des commerces. Vous m'envoyez l'adresse du vôtre, je prépare une démo, et vous l'essayez chez vous sans rien payer.</span></p></section>
+
+<section id="sites" class="table"><div class="intro"><h2>Six métiers, six sites.</h2><p class="chapo">Ces entreprises n'existent pas. Je les ai inventées pour vous montrer ce que je sais faire.</p></div>
+<div class="plan"><a class="objet" href="#pepiniere-solandre" tabindex="-1" aria-hidden="true" style="--w:0.651;--h:0.639;--x:0.25;--y:0.27;--mx:0.235;--my:0.235;--a:9deg;--dx:-0.05;--dy:0.03"><img src="assets/photos/p-plante.webp" width="911" height="895" alt="" loading="lazy"></a><a class="objet" href="#toiture-valbrune" style="--w:0.239;--h:0.44;--x:0.625;--y:0.27;--mx:0.6;--my:0.21;--a:-19deg;--dx:0.02;--dy:-0.05"><img src="assets/photos/p-marteau.webp" width="335" height="616" alt="" loading="lazy"><span>Couvreur</span></a><a class="objet" href="#garage-vireval" style="--w:0.197;--h:0.477;--x:0.79;--y:0.27;--mx:0.795;--my:0.21;--a:13deg;--dx:-0.01;--dy:0.06"><img src="assets/photos/p-cle.webp" width="276" height="668" alt="" loading="lazy"><span>Garage</span></a><a class="objet" href="#atelier-tramelin" style="--w:0.471;--h:0.338;--x:1.055;--y:0.125;--mx:0.235;--my:0.975;--a:-8deg;--dx:0.05;--dy:-0.04"><img src="assets/photos/p-rabot.webp" width="659" height="473" alt="" loading="lazy"><span>Menuisier</span></a><a class="objet" href="#serrurerie-ormelin" style="--w:0.43;--h:0.272;--x:1.055;--y:0.435;--mx:0.68;--my:0.965;--a:17deg;--dx:-0.03;--dy:0.05"><img src="assets/photos/p-loquet.webp" width="602" height="381" alt="" loading="lazy"><span>Serrurier</span></a><a class="objet" href="#pepiniere-solandre" style="--w:0.593;--h:0.337;--x:1.49;--y:0.125;--mx:0.26;--my:0.635;--a:11deg;--dx:0.06;--dy:0.02"><img src="assets/photos/p-arrosoir.webp" width="830" height="472" alt="" loading="lazy"><span>Pépinière</span></a><a class="objet" href="#nocterra-elec" style="--w:0.276;--h:0.345;--x:1.5;--y:0.425;--mx:0.7;--my:0.635;--a:-24deg;--dx:0.04;--dy:0.03"><img src="assets/photos/p-ampoule.webp" width="386" height="483" alt="" loading="lazy"><span>Électricien</span></a></div></section>
+
+<section id="nocterra-elec" class="epingle lampe"><div class="ecran">
+<img class="fond" src="assets/photos/amp0.webp" width="2400" height="1350" alt="Une ampoule à filament suspendue devant un mur" loading="lazy"><img class="fond allumee" src="assets/photos/amp1.webp" width="2400" height="1350" alt="" loading="lazy"><i class="halo"></i>
+<div class="texte"><h2>Nocterra Élec</h2><p class="chapo">Un électricien. Sur son site, la lumière se règle au doigt.</p><label class="var"><span class="sr">Intensité de la lumière</span><input type="range" id="variateur" min="0" max="100" value="0"></label><p class="liens"><a class="lien" href="concepts/nocterra-elec/index.html">Voir le site</a></p></div>
+</div></section>
+
+<section id="atelier-tramelin" class="rabot"><div class="texte"><h2>Atelier Tramelin</h2><p class="chapo">Un menuisier. Attrapez son rabot et faites-le tourner.</p><p class="liens"><a class="lien" href="concepts/atelier-tramelin/index.html">Voir le site</a></p></div>
+<div class="suite" data-seq="rabot" data-n="60" data-debut="0" data-tour tabindex="0" role="img" aria-label="Un rabot ancien en métal et en bois. Flèches gauche et droite pour le tourner."><img src="assets/suites/rabot/g/00.webp" width="1400" height="934" alt="Un rabot ancien en métal et en bois" loading="lazy"><canvas aria-hidden="true"></canvas></div></section>
+
+<section id="garage-vireval" class="epingle auto"><div class="ecran"><div class="texte"><h2>Garage Vireval</h2><p class="chapo">Un garage. Sa voiture attend sous la bâche.</p><p class="liens"><a class="lien" href="concepts/garage-vireval/index.html">Voir le site</a></p></div>
+<div class="suite" data-seq="voiture" data-n="40" data-debut="0.4" data-haut="voitureh" data-haut-n="24" data-fondu data-y="1"><picture><source media="(orientation:portrait)" srcset="assets/suites/voitureh/g/09.webp"><img src="assets/suites/voiture/g/16.webp" width="1920" height="900" alt="Une voiture sous une bâche, éclairée par une bande de lumière" loading="lazy"></picture><canvas aria-hidden="true"></canvas></div></div></section>
+
+<section id="pepiniere-solandre" class="jardin"><div class="texte"><h2>Pépinière Solandre</h2><p class="chapo">Une pépinière. Chaque mois, l'accueil dit ce qu'il faut planter.</p><p class="liens"><a class="lien" href="concepts/pepiniere-solandre/index.html">Voir le site</a></p></div><img src="assets/photos/jar.webp" width="2400" height="1600" alt="Une plante verte dans un pot en terre cuite, un arrosoir en zinc à côté" loading="lazy"></section>
+
+<section class="duo">
+<article id="toiture-valbrune"><img src="assets/photos/toit.webp" width="2100" height="1400" alt="Un marteau posé sur un toit en ardoise" loading="lazy"><div class="texte"><h2>Toiture Valbrune</h2><p class="chapo">Un couvreur, en photos pleine page.</p><p class="liens"><a class="lien" href="concepts/toiture-valbrune/index.html">Voir le site</a></p></div></article>
+<article id="serrurerie-ormelin"><div class="suite" data-seq="loquet" data-n="24" data-debut="0" data-couvre data-xh=".3"><img src="assets/suites/loquet/g/00.webp" width="1600" height="1067" alt="Un loquet en acier sur une porte verte" loading="lazy"><canvas aria-hidden="true"></canvas></div><div class="texte"><h2>Serrurerie Ormelin</h2><p class="chapo">Un serrurier, prix affichés dès l'accueil.</p><p class="liens"><a class="lien" href="concepts/serrurerie-ormelin/index.html">Voir le site</a></p></div></article>
 </section>
-<section class="arret libre" data-k="seize" id="seize" style="--f:url(rue/seize.webp)"><div class="ecran"><article class="plaque large"><div class="titre"><span class="num" aria-hidden="true">16</span><div><h2>Et vous ?</h2><p>La place est libre</p></div></div>
-<label class="champ" for="nom"><span>Le nom de votre entreprise</span><input id="nom" type="text" maxlength="32" autocomplete="organization" enterkeyhint="done" placeholder="Écrivez-le, il va sur l'enseigne"></label>
-<fieldset><legend>La couleur de la devanture</legend><div class="teintes"><label style="--c:#17409c"><input type="radio" name="teinte" value="#17409c" checked><span class="h">Bleu</span></label><label style="--c:#b3261e"><input type="radio" name="teinte" value="#b3261e"><span class="h">Rouge</span></label><label style="--c:#1c6b47"><input type="radio" name="teinte" value="#1c6b47"><span class="h">Vert</span></label><label style="--c:#c2500f"><input type="radio" name="teinte" value="#c2500f"><span class="h">Orange</span></label><label style="--c:#6b2f6f"><input type="radio" name="teinte" value="#6b2f6f"><span class="h">Prune</span></label><label style="--c:#24262b"><input type="radio" name="teinte" value="#24262b"><span class="h">Noir</span></label></div></fieldset>
-<a class="b" id="ecrire" href="mailto:thomas.77.olhagaray@gmail.com">Écrire à Thomas</a>
-<p class="adr"><span id="adresse">thomas.77.olhagaray@gmail.com</span><button type="button" id="copier">Copier l'adresse</button></p>
-<p class="petit">Les six entreprises de la rue sont inventées. Ce site ne dépose aucun cookie.</p></article></div></section>
+
+<section class="poche"><div class="intro"><h2>Et sur un téléphone ?</h2><p class="chapo">Pareil, sans avoir à zoomer. Touchez un écran pour ouvrir le site.</p></div>
+<div class="rang" tabindex="0" role="group" aria-label="Les six sites sur téléphone"><a href="concepts/nocterra-elec/index.html"><span class="tel"><img src="assets/tel/nocterra-elec.webp" width="780" height="1688" alt="Nocterra Élec sur un téléphone" loading="lazy"></span><b>Nocterra Élec</b><small>Électricien</small></a><a href="concepts/atelier-tramelin/index.html"><span class="tel"><img src="assets/tel/atelier-tramelin.webp" width="780" height="1688" alt="Atelier Tramelin sur un téléphone" loading="lazy"></span><b>Atelier Tramelin</b><small>Menuisier</small></a><a href="concepts/garage-vireval/index.html"><span class="tel"><img src="assets/tel/garage-vireval.webp" width="780" height="1688" alt="Garage Vireval sur un téléphone" loading="lazy"></span><b>Garage Vireval</b><small>Garage</small></a><a href="concepts/pepiniere-solandre/index.html"><span class="tel"><img src="assets/tel/pepiniere-solandre.webp" width="780" height="1688" alt="Pépinière Solandre sur un téléphone" loading="lazy"></span><b>Pépinière Solandre</b><small>Pépinière</small></a><a href="concepts/toiture-valbrune/index.html"><span class="tel"><img src="assets/tel/toiture-valbrune.webp" width="780" height="1688" alt="Toiture Valbrune sur un téléphone" loading="lazy"></span><b>Toiture Valbrune</b><small>Couvreur</small></a><a href="concepts/serrurerie-ormelin/index.html"><span class="tel"><img src="assets/tel/serrurerie-ormelin.webp" width="780" height="1688" alt="Serrurerie Ormelin sur un téléphone" loading="lazy"></span><b>Serrurerie Ormelin</b><small>Serrurier</small></a></div></section>
+
+<section id="prix" class="prix"><h2>Ce que ça coûte.</h2><dl>
+<div><dt>Le site</dt><dd class="n">300 €</dd><dd>Une seule fois. De A à Z, lisible sur téléphone, avec une demande de devis où le client ajoute ses photos.</dd></div>
+<div><dt>L'entretien</dt><dd class="n">30 €<small> par mois</small></dd><dd>Si vous voulez. Les demandes arrivent dans votre boîte mail, chaque client reçoit une réponse automatique, et je m'occupe des modifications et du dépannage. Sans engagement.</dd></div></dl></section>
+
+<section id="contact" class="contact"><h2>Écrivez-moi.</h2><p class="chapo">Donnez-moi juste l'adresse de votre site actuel. Je ne téléphone pas et je ne me déplace pas, on fait tout par mail.</p>
+<p class="adr"><a id="ecrire" href="mailto:thomas.77.olhagaray@gmail.com">thomas.77.olhagaray<wbr>@gmail.com</a></p><p class="liens"><button type="button" id="copier">Copier l'adresse</button></p></section>
 </main>
-<nav id="rue" aria-label="Les numéros de la rue"><a href="#toiture-valbrune" aria-label="Numéro 2, Toiture Valbrune"><span>2</span></a><a href="#serrurerie-ormelin" aria-label="Numéro 4, Serrurerie Ormelin"><span>4</span></a><a href="#pepiniere-solandre" aria-label="Numéro 6, Pépinière Solandre"><span>6</span></a><a href="#atelier-tramelin" aria-label="Numéro 8, Atelier Tramelin"><span>8</span></a><a href="#garage-vireval" aria-label="Numéro 10, Garage Vireval"><span>10</span></a><a href="#nocterra-elec" aria-label="Numéro 12, Nocterra Élec"><span>12</span></a><a href="#tarif" aria-label="Numéro 14, Chez Thomas, les tarifs"><span>14</span></a><a href="#seize" aria-label="Numéro 16, Votre place, le contact"><span>16</span></a></nav>
-<p id="aide" aria-hidden="true">Faites glisser pour tourner autour</p>
-<button type="button" id="mouvement">Mettre la rue en mouvement</button>
-<div id="voile"></div>
-<script src="assets/portfolio.js" defer></script></body></html>
+<footer><p>Thomas Olhagaray, Jouarre.</p><p>Les objets ont été modélisés à la main par Josh Dean, Satyaki Mandal, MP, Charles Nderitu, Rico Cilliers, Tics, Desktoy, BKS et Arrangemonk, qui les partagent sur <a href="https://polyhaven.com">Poly Haven</a>. Ce site ne dépose aucun cookie.</p></footer>
+<script src="assets/accueil.js"></script>
+</body>
+</html>

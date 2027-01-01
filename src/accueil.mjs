@@ -1,59 +1,94 @@
-// Le contenu de la page d'accueil.
-const MAIL = 'thomas.77.olhagaray@gmail.com', BASE = 'https://koack-dev.github.io/portfolio/';
-export const MAISONS = [
-  ['couvreur', 2, 'Toiture Valbrune', 'Couvreur', 'toiture-valbrune', "La mousse s'en va, la tuile revient. Sur le site, le client choisit aussi sa tuile et sa gouttière.", 'Nettoyer le toit'],
-  ['serrurier', 4, 'Serrurerie Ormelin', 'Serrurier', 'serrurerie-ormelin', "La clé entre, les goupilles se lèvent, la porte s'ouvre. Le client voit enfin ce qu'il paie.", 'Tourner la clé'],
-  ['pepiniere', 6, 'Pépinière Solandre', 'Pépiniériste', 'pepiniere-solandre', 'Les fleurs, les fruits, les feuilles qui tombent, puis la neige : une année entière sous le doigt.', "Faire passer l'année"],
-  ['menuisier', 8, 'Atelier Tramelin', 'Menuisier', 'atelier-tramelin', "Tiroirs, placards et portes s'ouvrent pour montrer le travail. Sur le site, on change aussi le bois.", 'Ouvrir les meubles'],
-  ['garage', 10, 'Garage Vireval', 'Garage automobile', 'garage-vireval', "La voiture sort de l'atelier et tourne sur son plateau. Sur le site, on change aussi sa couleur.", 'Sortir la voiture'],
-  ['electricien', 12, 'Nocterra Élec', 'Électricien', 'nocterra-elec', "La nuit tombe et la maison s'allume. Sur le site, on choisit la couleur des lampes.", 'Faire tomber la nuit'],
+// Textes et structure de l'accueil
+export const MAIL = 'thomas.77.olhagaray@gmail.com', BASE = 'https://koack-dev.github.io/portfolio/';
+export const SITES = [
+  ['nocterra-elec', 'Nocterra Élec', 'Électricien'],
+  ['atelier-tramelin', 'Atelier Tramelin', 'Menuisier'],
+  ['garage-vireval', 'Garage Vireval', 'Garage'],
+  ['pepiniere-solandre', 'Pépinière Solandre', 'Pépinière'],
+  ['toiture-valbrune', 'Toiture Valbrune', 'Couvreur'],
+  ['serrurerie-ormelin', 'Serrurerie Ormelin', 'Serrurier'],
 ];
-const nb = (s) => s.replace(/ ([:?!;€])/g, '\u00a0$1');
-const ICONE = `data:image/svg+xml,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2 31 15v15H1V15z' fill='#17409c'/><path d='M16 6.2 27.6 16.3v10.3H4.4V16.3z' fill='none' stroke='#fff' stroke-width='1.6'/><path d='M12.5 26.6V17h7v9.6z' fill='#f2bd1d'/></svg>")}`;
-export const TEINTES = [['Bleu', '#17409c'], ['Rouge', '#b3261e'], ['Vert', '#1c6b47'], ['Orange', '#c2500f'], ['Prune', '#6b2f6f'], ['Noir', '#24262b']];
-export { ICONE };
+export const nb = (t) => t.replace(/ ([€?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (\d{3})/g, '$1\u00a0$2');
+// objets à plat : fichier, lien, légende, largeur et hauteur de l'image (m), centre sur ordinateur, centre sur téléphone, désordre (degrés, x, y)
+const OBJETS = [
+  ['plante', 'pepiniere-solandre', '', 0.651, 0.639, 0.25, 0.27, 0.235, 0.235, 9, -0.05, 0.03],
+  ['marteau', 'toiture-valbrune', 'Couvreur', 0.239, 0.44, 0.625, 0.27, 0.6, 0.21, -19, 0.02, -0.05],
+  ['cle', 'garage-vireval', 'Garage', 0.197, 0.477, 0.79, 0.27, 0.795, 0.21, 13, -0.01, 0.06],
+  ['rabot', 'atelier-tramelin', 'Menuisier', 0.471, 0.338, 1.055, 0.125, 0.235, 0.975, -8, 0.05, -0.04],
+  ['loquet', 'serrurerie-ormelin', 'Serrurier', 0.43, 0.272, 1.055, 0.435, 0.68, 0.965, 17, -0.03, 0.05],
+  ['arrosoir', 'pepiniere-solandre', 'Pépinière', 0.593, 0.337, 1.49, 0.125, 0.26, 0.635, 11, 0.06, 0.02],
+  ['ampoule', 'nocterra-elec', 'Électricien', 0.276, 0.345, 1.5, 0.425, 0.7, 0.635, -24, 0.04, 0.03],
+];
+const suite = (nom, n, alt, { l = 1600, h = 1200, debut = 0, attr = '', haut = '' } = {}) => {
+  const i = String(Math.round(debut * (n - 1))).padStart(2, '0');
+  const img = `<img src="assets/suites/${nom}/g/${i}.webp" width="${l}" height="${h}" alt="${alt}"${nom === 'portable' ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+  return `<div class="suite" data-seq="${nom}" data-n="${n}" data-debut="${debut}"${haut ? ` data-haut="${haut[0]}" data-haut-n="${haut[1]}"` : ''}${attr ? ' ' + attr : ''}>${haut ? `<picture><source media="(orientation:portrait)" srcset="assets/suites/${haut[0]}/g/${String(Math.round(debut * (haut[1] - 1))).padStart(2, '0')}.webp">${img}</picture>` : img}<canvas aria-hidden="true"></canvas></div>`;
+};
+const voir = (s, t = 'Voir le site') => `<a class="lien" href="concepts/${s}/index.html">${t}</a>`;
 
 export const accueil = () => `<!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thomas Olhagaray, sites web pour artisans et commerces</title>
-<meta name="description" content="Développeur à Jouarre, je refais les sites des artisans et des commerces, avec leur métier en 3D. 300 € le site, tout se fait par mail.">
-<meta name="theme-color" content="#3f94e4">
-<meta property="og:title" content="Pignon sur rue, même en ligne. Thomas Olhagaray, sites web"><meta property="og:type" content="website"><meta property="og:url" content="${BASE}"><meta property="og:image" content="${BASE}assets/rue/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${ICONE}">
-<link rel="stylesheet" href="assets/portfolio.css"></head>
+<meta name="description" content="Développeur à Jouarre, je refais en entier les sites des artisans et des commerces. 300 € le site, tout se règle par mail.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Votre site a pris un coup de vieux ?">
+<meta property="og:description" content="Je le refais en entier, pour 300 €. Thomas Olhagaray, développeur à Jouarre.">
+<meta property="og:image" content="${BASE}assets/partage.jpg">
+<meta property="og:url" content="${BASE}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="${BASE}">
+<link rel="icon" href="assets/icone.png">
+<link rel="stylesheet" href="assets/accueil.css">
+</head>
 <body data-mail="${MAIL}">
-<canvas id="monde" aria-hidden="true"></canvas>
-<header><a class="nom" href="#haut" data-vers="intro">Thomas Olhagaray</a><a class="poste" href="#seize" data-vers="seize">M'écrire</a></header>
-<main id="haut">
-<section class="intro" data-k="intro"><div class="ecran">
-<h1>Pignon sur rue, même en ligne.</h1>
-<div class="plaque"><p id="mot">${nb("Je suis développeur à Jouarre. Je refais les sites des artisans et des commerces, de A à Z, pour 300 €.")}</p><div class="boutons"><a class="b" id="suite" href="#toiture-valbrune" data-vers="couvreur">Descendre la rue</a><a class="b clair" href="#tarif" data-vers="thomas">Voir les prix</a></div></div>
+<header><nav aria-label="Navigation"><a class="moi" href="#haut">Thomas Olhagaray</a><a href="#sites">Sites</a><a href="#prix">Prix</a><a class="pilule" href="#contact">M'écrire</a></nav></header>
+<main>
+<section id="haut" class="epingle"><div class="ecran">
+<div class="tete"><h1>${nb('Votre site a pris un coup de vieux ?')}</h1><p class="chapo" id="bonjour">${nb('Je le refais en entier, pour 300 €.')}</p><p class="liens"><a class="pilule" href="#sites">Voir mes sites</a><a class="lien" href="#contact">M'écrire</a></p></div>
+<p class="suiteh" aria-hidden="true">On ferme, et on repart de zéro.</p>
+${suite('portable', 48, 'Un vieil ordinateur portable beige affiche un site des années 2000, avec un bandeau « Site en construction »', { attr: 'data-y="1" data-reponse=".2"' })}
 </div></section>
-${MAISONS.map(([k, n, nom, metier, slug, txt, geste]) => `<section class="arret" data-k="${k}" id="${slug}" style="--f:url(rue/${k}.webp)"><div class="ecran"><article class="plaque maison">
-<div class="titre"><span class="num" aria-hidden="true">${n}</span><div><h2>${nom}</h2><p>${metier}</p></div></div>
-<a class="vue entrer" href="concepts/${slug}/index.html" tabindex="-1" aria-hidden="true"><img src="assets/apercus/${slug}.webp" width="1440" height="900" alt="" loading="lazy"></a>
-<p class="txt">${nb(txt)}</p>
-<label class="jauge"><span>${geste}</span><input type="range" min="0" max="100" step="any" value="0" aria-label="${geste}"></label>
-<a class="b entrer" href="concepts/${slug}/index.html" aria-label="Visiter le site de ${nom}">Visiter le site</a>
-</article></div></section>`).join('\n')}
-<section class="chez" data-k="thomas" id="tarif" style="--f:url(rue/thomas.webp)">
-<div class="ecran"><article class="plaque large"><div class="titre"><span class="num" aria-hidden="true">14</span><div><h2>Chez moi</h2><p>Et ce que ça coûte</p></div></div>
-<dl class="prix"><div><dt>Le site</dt><dd><strong>${nb('300 €')}</strong><span>une seule fois</span></dd><dd class="d">De A à Z, lisible sur téléphone, avec votre métier en 3D et une demande de devis où le client ajoute ses photos.</dd></div>
-<div><dt>L'entretien</dt><dd><strong>${nb('30 €')}</strong><span>par mois, facultatif</span></dd><dd class="d">Les demandes arrivent dans votre boîte mail, chaque client reçoit une réponse automatique, je m'occupe des modifications et du dépannage. Sans engagement.</dd></div></dl></article></div>
-<div class="ecran"><article class="plaque large"><h2>Tout se fait par mail</h2>
-<p class="txt">${nb("Vous m'envoyez l'adresse de votre site actuel. Je prépare une démo, vous l'essayez chez vous sans rien payer.")}</p>
-<p class="txt">${nb("Vous me dites ce qu'il faut changer : textes, photos, couleurs. Quand elle vous plaît, je la mets en ligne.")}</p>
-<p class="txt">Votre nom de domaine reste le vôtre.</p></article></div>
+
+<section class="parole"><p>Je m'appelle Thomas, je suis développeur à Jouarre, en Seine-et-Marne. <span>${nb("Je refais les sites des artisans et des commerces. Vous m'envoyez l'adresse du vôtre, je prépare une démo, et vous l'essayez chez vous sans rien payer.")}</span></p></section>
+
+<section id="sites" class="table"><div class="intro"><h2>Six métiers, six sites.</h2><p class="chapo">Ces entreprises n'existent pas. Je les ai inventées pour vous montrer ce que je sais faire.</p></div>
+<div class="plan">${OBJETS.map(([f, s, n, w, h, x, y, mx, my, a, dx, dy]) => `<a class="objet" href="#${s}"${n ? '' : ' tabindex="-1" aria-hidden="true"'} style="--w:${w};--h:${h};--x:${x};--y:${y};--mx:${mx};--my:${my};--a:${a}deg;--dx:${dx};--dy:${dy}"><img src="assets/photos/p-${f}.webp" width="${Math.round(w * 1400)}" height="${Math.round(h * 1400)}" alt="" loading="lazy">${n ? `<span>${n}</span>` : ''}</a>`).join('')}</div></section>
+
+<section id="nocterra-elec" class="epingle lampe"><div class="ecran">
+<img class="fond" src="assets/photos/amp0.webp" width="2400" height="1350" alt="Une ampoule à filament suspendue devant un mur" loading="lazy"><img class="fond allumee" src="assets/photos/amp1.webp" width="2400" height="1350" alt="" loading="lazy"><i class="halo"></i>
+<div class="texte"><h2>Nocterra Élec</h2><p class="chapo">Un électricien. Sur son site, la lumière se règle au doigt.</p><label class="var"><span class="sr">Intensité de la lumière</span><input type="range" id="variateur" min="0" max="100" value="0"></label><p class="liens">${voir('nocterra-elec')}</p></div>
+</div></section>
+
+<section id="atelier-tramelin" class="rabot"><div class="texte"><h2>Atelier Tramelin</h2><p class="chapo">Un menuisier. Attrapez son rabot et faites-le tourner.</p><p class="liens">${voir('atelier-tramelin')}</p></div>
+${suite('rabot', 60, 'Un rabot ancien en métal et en bois', { l: 1400, h: 934, attr: 'data-tour tabindex="0" role="img" aria-label="Un rabot ancien en métal et en bois. Flèches gauche et droite pour le tourner."' })}</section>
+
+<section id="garage-vireval" class="epingle auto"><div class="ecran"><div class="texte"><h2>Garage Vireval</h2><p class="chapo">Un garage. Sa voiture attend sous la bâche.</p><p class="liens">${voir('garage-vireval')}</p></div>
+${suite('voiture', 40, 'Une voiture sous une bâche, éclairée par une bande de lumière', { l: 1920, h: 900, debut: 0.4, haut: ['voitureh', 24], attr: 'data-fondu data-y="1"' })}</div></section>
+
+<section id="pepiniere-solandre" class="jardin"><div class="texte"><h2>Pépinière Solandre</h2><p class="chapo">Une pépinière. Chaque mois, l'accueil dit ce qu'il faut planter.</p><p class="liens">${voir('pepiniere-solandre')}</p></div><img src="assets/photos/jar.webp" width="2400" height="1600" alt="Une plante verte dans un pot en terre cuite, un arrosoir en zinc à côté" loading="lazy"></section>
+
+<section class="duo">
+<article id="toiture-valbrune"><img src="assets/photos/toit.webp" width="2100" height="1400" alt="Un marteau posé sur un toit en ardoise" loading="lazy"><div class="texte"><h2>Toiture Valbrune</h2><p class="chapo">Un couvreur, en photos pleine page.</p><p class="liens">${voir('toiture-valbrune')}</p></div></article>
+<article id="serrurerie-ormelin">${suite('loquet', 24, 'Un loquet en acier sur une porte verte', { l: 1600, h: 1067, attr: 'data-couvre data-xh=".3"' })}<div class="texte"><h2>Serrurerie Ormelin</h2><p class="chapo">Un serrurier, prix affichés dès l'accueil.</p><p class="liens">${voir('serrurerie-ormelin')}</p></div></article>
 </section>
-<section class="arret libre" data-k="seize" id="seize" style="--f:url(rue/seize.webp)"><div class="ecran"><article class="plaque large"><div class="titre"><span class="num" aria-hidden="true">16</span><div><h2>${nb('Et vous ?')}</h2><p>La place est libre</p></div></div>
-<label class="champ" for="nom"><span>Le nom de votre entreprise</span><input id="nom" type="text" maxlength="32" autocomplete="organization" enterkeyhint="done" placeholder="Écrivez-le, il va sur l'enseigne"></label>
-<fieldset><legend>La couleur de la devanture</legend><div class="teintes">${TEINTES.map(([n, c], i) => `<label style="--c:${c}"><input type="radio" name="teinte" value="${c}"${i ? '' : ' checked'}><span class="h">${n}</span></label>`).join('')}</div></fieldset>
-<a class="b" id="ecrire" href="mailto:${MAIL}">Écrire à Thomas</a>
-<p class="adr"><span id="adresse">${MAIL}</span><button type="button" id="copier">Copier l'adresse</button></p>
-<p class="petit">Les six entreprises de la rue sont inventées. Ce site ne dépose aucun cookie.</p></article></div></section>
+
+<section class="poche"><div class="intro"><h2>Et sur un téléphone ?</h2><p class="chapo">Pareil, sans avoir à zoomer. Touchez un écran pour ouvrir le site.</p></div>
+<div class="rang" tabindex="0" role="group" aria-label="Les six sites sur téléphone">${SITES.map(([s, n, m]) => `<a href="concepts/${s}/index.html"><span class="tel"><img src="assets/tel/${s}.webp" width="780" height="1688" alt="${n} sur un téléphone" loading="lazy"></span><b>${n}</b><small>${m}</small></a>`).join('')}</div></section>
+
+<section id="prix" class="prix"><h2>Ce que ça coûte.</h2><dl>
+<div><dt>Le site</dt><dd class="n">${nb('300 €')}</dd><dd>Une seule fois. De A à Z, lisible sur téléphone, avec une demande de devis où le client ajoute ses photos.</dd></div>
+<div><dt>L'entretien</dt><dd class="n">${nb('30 €')}<small> par mois</small></dd><dd>Si vous voulez. Les demandes arrivent dans votre boîte mail, chaque client reçoit une réponse automatique, et je m'occupe des modifications et du dépannage. Sans engagement.</dd></div></dl></section>
+
+<section id="contact" class="contact"><h2>Écrivez-moi.</h2><p class="chapo">Donnez-moi juste l'adresse de votre site actuel. Je ne téléphone pas et je ne me déplace pas, on fait tout par mail.</p>
+<p class="adr"><a id="ecrire" href="mailto:${MAIL}">${MAIL.replace('@', '<wbr>@')}</a></p><p class="liens"><button type="button" id="copier">Copier l'adresse</button></p></section>
 </main>
-<nav id="rue" aria-label="Les numéros de la rue">${[...MAISONS.map(([, n, nom, , slug]) => [n, slug, nom]), [14, 'tarif', 'Chez Thomas, les tarifs'], [16, 'seize', 'Votre place, le contact']].map(([n, id, t]) => `<a href="#${id}" aria-label="Numéro ${n}, ${t}"><span>${n}</span></a>`).join('')}</nav>
-<p id="aide" aria-hidden="true">Faites glisser pour tourner autour</p>
-<button type="button" id="mouvement">Mettre la rue en mouvement</button>
-<div id="voile"></div>
-<script src="assets/portfolio.js" defer></script></body></html>`;
+<footer><p>Thomas Olhagaray, Jouarre.</p><p>Les objets ont été modélisés à la main par Josh Dean, Satyaki Mandal, MP, Charles Nderitu, Rico Cilliers, Tics, Desktoy, BKS et Arrangemonk, qui les partagent sur <a href="https://polyhaven.com">Poly Haven</a>. Ce site ne dépose aucun cookie.</p></footer>
+<script src="assets/accueil.js"></script>
+</body>
+</html>
+`;
